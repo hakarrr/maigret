@@ -12,7 +12,7 @@ if %errorLevel% == 0 (
 
 cls
 echo --------------------------------------------------------
-echo          Python 3.8 or higher and pip3 required.
+echo          Python 3.10 or higher and pip required.
 echo --------------------------------------------------------
 echo             Press [I] to begin installation.
 echo             Press [R] If already installed.
@@ -25,14 +25,11 @@ if %errorlevel%==2 goto after
 cls
 for /f "tokens=2 delims= " %%i in ('python --version 2^>nul') do (
     for /f "tokens=1,2 delims=." %%j in ("%%i") do (
-        if %%j GEQ 3 (
-            if %%k GEQ 8 (
-                goto check_pip
-            )
-        )
+        if %%j GTR 3 goto check_pip
+        if %%j EQU 3 if %%k GEQ 10 goto check_pip
     )
 )
-echo Python 3.8 or higher is required. Please install it first.
+echo Python 3.10 or higher is required. Please install it first.
 pause
 exit /b
 
@@ -55,7 +52,7 @@ echo --------------------------------------------------------
 echo   If your pip installation is outdated, it could cause
 echo         cryptography to fail on installation.
 echo --------------------------------------------------------
-echo          Check for and install pip 23.3.2 now?
+echo          Update pip to at least 23.3.2 now?
 echo --------------------------------------------------------
 choice /c YN
 if %errorlevel%==1 goto install2
@@ -63,9 +60,9 @@ if %errorlevel%==2 goto install3
 
 :install2
 cls
-python -m pip install --upgrade pip==23.3.2
+python -m pip install --upgrade "pip>=23.3.2"
 if %errorlevel% neq 0 (
-    echo Failed to update pip to version 23.3.2. Please check your installation.
+    echo Failed to update pip. Please check your installation.
     pause
     exit /b
 )
@@ -109,7 +106,7 @@ echo     maigret example_username
 echo.
 echo For more options and usage details, refer to the Maigret documentation.
 echo.
-echo https://github.com/soxoj/maigret/blob/5b3b81b4822f6deb2e9c31eb95039907f25beb5e/README.md
+echo https://github.com/soxoj/maigret/blob/main/README.md
 echo +--------------------------------------------------------+
 echo.
 cmd
