@@ -1073,13 +1073,17 @@ def make_site_result(
     if "url" not in site.__dict__:
         logger.error("No URL for site %s", site.name)
 
+    # A retried check may go to a mirror, but only for this attempt: the site
+    # object is shared by every username in the run, so writing the mirror
+    # back into it would move later usernames onto it as well.
+    url_main = site.url_main
     if kwargs.get('retry') and site.mirrors:
-        site.url_main = random.choice(site.mirrors)
-        logger.info(f"Use {site.url_main} as a main url of site {site}")
+        url_main = random.choice(site.mirrors)
+        logger.info(f"Use {url_main} as a main url of site {site}")
 
     # URL of user on site (if it exists)
     url = site.url.format(
-        urlMain=site.url_main, urlSubpath=site.url_subpath, username=quote(username)
+        urlMain=url_main, urlSubpath=site.url_subpath, username=quote(username)
     )
 
     # workaround to prevent slash errors
@@ -1169,7 +1173,7 @@ def make_site_result(
             # a raw "#" otherwise turns the rest of it into a fragment and the
             # probe silently lands on a different account's URL.
             url_probe = url_probe.format(
-                urlMain=site.url_main,
+                urlMain=url_main,
                 urlSubpath=site.url_subpath,
                 username=quote(username),
             )
