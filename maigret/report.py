@@ -909,12 +909,23 @@ def generate_txt_report(username: str, results: dict, file):
     exists_counter = 0
     for website_name in results:
         dictionary = results[website_name]
+        # A similar-name guess is not an account of this username: the terminal
+        # marks it [?], and the HTML, PDF, Markdown and graph reports leave it
+        # out. Counting it here listed a link the tool never confirmed and
+        # inflated "Total Websites Username Detected On".
+        if dictionary.get("is_similar"):
+            continue
         if (
             dictionary.get("status")
             and dictionary["status"].status == MaigretCheckStatus.CLAIMED
         ):
+            url = dictionary.get("url_user")
+            if not url:
+                # nothing to write and nothing to count: the total has to match
+                # the lines above it
+                continue
             exists_counter += 1
-            file.write(dictionary["url_user"] + "\n")
+            file.write(url + "\n")
     file.write(f"Total Websites Username Detected On : {exists_counter}")
 
 
