@@ -6,6 +6,6 @@
 # patched; tracked in debian/README.Debian.
 maigret: privacy-breach-uses-embedded-file
 maigret: privacy-breach-generic
-# Draft for the Kali request (bugs.kali.org #9841): there is no Debian ITP
-# for this package yet, so the first upload cannot close one.
+# Kali request bugs.kali.org #9841 is not a Debian bug, so the first upload
+# has no Debian bug to close.
 maigret: initial-upload-closes-no-bugs
