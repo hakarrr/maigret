@@ -1,11 +1,12 @@
-maigret (0.6.7-1) unstable; urgency=medium
+maigret (0.6.7-0kali1) kali-dev; urgency=medium
 
-  * Initial packaging draft for the Kali/Debian request
-    (bugs.kali.org #9841).
-  * Carry the three upstream changes that make the five unpackaged runtime
-    dependencies optional: PRs #3638, #3640 and #3734.
-  * Mark the same five dependencies optional in pyproject.toml, so the
-    installed metadata stops declaring them as requirements and they are
-    offered as the "full" extra instead.
+  * Initial release for Kali, answering the tool request bugs.kali.org #9841.
+  * Carry the upstream changes that make the unpackaged runtime dependencies
+    optional: soxoj/maigret PRs #3638, #3640 and #3734, and mark them optional
+    in pyproject.toml so the installed metadata stops requiring them.
+  * Depend on python3-alive-progress, which Kali ships, so the progress bar
+    works. socid_extractor, curl_cffi, pyvis and XMind remain optional.
+  * Build-Depend on the runtime dependencies for the test run (<!nocheck>):
+    tests/conftest.py imports aiohttp and maigret itself.
 
- -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530
+ -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Fri, 11 Dec 2026 09:50:00 +0530

@@ -1,11 +1,11 @@
 maigret for Debian
 ==================
 
-Five upstream runtime dependencies are not in Debian, and this package is
-built and installed without them:
+Four upstream runtime dependencies are not packaged in Kali, and this package
+is built and installed without them. The fifth one Debian lacks, alive_progress,
+is in Kali as python3-alive-progress and is a normal dependency here, so the
+progress bar works.
 
-  alive_progress   the progress bar. Without it the search runs and prints
-                   nothing where the bar would be.
   socid_extractor  extra ids from a profile page and the --parse feature.
                    Without it, results keep the fields Maigret reads itself;
                    --parse fails up front with the install line.
@@ -48,7 +48,7 @@ goes away with the next release.
 
 The test suite is shipped in the sdist and runs offline: the "slow" marker is
 the part that contacts real sites and it is deselected in debian/rules. The
-tests that need one of the five libraries above skip themselves through
+tests that need one of the four libraries above skip themselves through
 pytest.importorskip, and one test is deselected by name in debian/rules: it
 makes a database file unreadable with chmod 000 and asserts the CLI reports
 it, which cannot happen under the root that builds a package. Upstream could
@@ -60,7 +60,7 @@ Packaging notes for whoever finishes this:
     dh_installman, so the build does not need help2man.
   * The upstream build backend is poetry-core, driven through
     pybuild-plugin-pyproject.
-  * If a later upstream release makes any of the five libraries required
+  * If a later upstream release makes any of the four libraries required
     again, this package needs a dependency or a patch, not a silent skip.
 
  -- hakarrr <191973953+hakarrr@users.noreply.github.com>  Thu, 10 Dec 2026 10:55:00 +0530
