@@ -27,4 +27,4 @@ License: MIT
 Files: debian/*
 Copyright: 2026 hakarrr <191973953+hakarrr@users.noreply.github.com>
 License: MIT
- Comment: packaging draft prepared for the Kali request in bugs.kali.org #9841.
+ Comment: Kali packaging for maigret, prepared for the tool request bugs.kali.org #9841.
