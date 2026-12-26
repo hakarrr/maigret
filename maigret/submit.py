@@ -664,7 +664,18 @@ class Submitter:
         for s in sites:
             chosen_site = s
             result = await self.site_self_check(s, sem)
-            accepted, _ = self.self_check_verdict(result)
+            accepted, reason = self.self_check_verdict(result)
+            if not accepted and reason == 'not_probed':
+                # The pair the entry records works; only the fresh-name probe
+                # never ran, so it is no evidence either way. Here a person is
+                # about to look at the entry and confirm it, so say so and let
+                # them decide. The non-interactive add_site stays strict.
+                print(
+                    f"{Fore.YELLOW}[!] {s.name} could not be probed with a fresh "
+                    f"name ({result['not_probed'][0]}), so the check is unverified "
+                    f"beyond its recorded pair.{Style.RESET_ALL}"
+                )
+                accepted = True
             if accepted:
                 found = True
                 break
